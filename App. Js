@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import './App.css';
+
+const events = [
+  { id: 1, title: 'Tech Meetup Coimbatore', category: 'Tech', date: 'Dec 15, 2026', location: 'Coimbatore' },
+  { id: 2, title: 'Music Fest', category: 'Music', date: 'Dec 20, 2026', location: 'Chennai' },
+  { id: 3, title: 'Food Carnival', category: 'Food', date: 'Dec 25, 2026', location: 'Coimbatore' },
+  { id: 4, title: 'Hackathon 2026', category: 'Tech', date: 'Jan 05, 2027', location: 'Bangalore' },
+];
+
+function App() {
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('All');
+
+  const filtered = events.filter(e => {
+    const matchSearch = e.title.toLowerCase().includes(search.toLowerCase());
+    const matchFilter = filter === 'All' || e.category === filter;
+    return matchSearch && matchFilter;
+  });
+
+  return (
+    <div className="container">
+      <h1>Eventify</h1>
+      <p>Find & Book Events Near You</p>
+      <input placeholder="Search events..." onChange={(e) => setSearch(e.target.value)} />
+      <div>
+        <button onClick={() => setFilter('All')}>All</button>
+        <button onClick={() => setFilter('Tech')}>Tech</button>
+        <button onClick={() => setFilter('Music')}>Music</button>
+        <button onClick={() => setFilter('Food')}>Food</button>
+      </div>
+      {filtered.map(event => (
+        <div key={event.id}>
+          <h3>{event.title}</h3>
+          <p>{event.category} | {event.date}</p>
+          <p>{event.location}</p>
+          <button onClick={() => alert('Registered for ' + event.title)}>Register</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
